@@ -1,30 +1,23 @@
 import React from 'react';
-import { GraduationCap } from 'lucide-react';
-
-const cases = [1, 2, 3, 4];
+import { ChevronRight } from 'lucide-react';
+import AmbientOrbs from '../../../components/AmbientOrbs';
+import SuccessCard from '../../../components/SuccessCard';
+import { successCases } from '../../../data/successCases';
 
 export default function SuccessCases() {
   return (
-    <section className="py-20 bg-gradient-to-br from-blue-50 to-indigo-50 px-4 md:px-10 relative">
-      <div className="max-w-7xl mx-auto">
-        <div data-aos="fade-down" className="text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-10 text-gray-800">Casos de Éxito</h2>
+    <section className="py-20 bg-white px-4 md:px-10 relative overflow-hidden">
+      <AmbientOrbs primary="yellow" secondary="green" />
+      <div className="max-w-7xl mx-auto relative">
+        <div data-aos="fade-down" className="flex justify-between items-end mb-10 border-b pb-4 border-gray-200">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-800">Casos de Éxito</h2>
+          <a href="/casos-exito" className="text-colegio-green font-medium flex items-center hover:underline">
+            Ver todos <ChevronRight size={18} className="ml-1" />
+          </a>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {cases.map((i) => (
-            <div
-              key={i}
-              data-aos="zoom-in"
-              data-aos-delay={i * 100}
-              className="bg-white rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition-all duration-300 h-56 flex items-center justify-center text-gray-400 border-b-4 border-colegio-yellow group relative"
-            >
-              <div className="absolute inset-0 bg-colegio-yellow opacity-0 group-hover:opacity-10 transition-opacity duration-300"></div>
-              <div className="z-10 text-center">
-                <GraduationCap size={40} className="mx-auto mb-2 text-gray-400 group-hover:text-colegio-green transition-colors" />
-                <p className="font-bold text-gray-700 group-hover:text-colegio-green">Caso Éxito {i}</p>
-                <p className="text-xs text-gray-400 mt-1">Testimonio destacado</p>
-              </div>
-            </div>
+          {successCases.slice(0, 4).map((item, index) => (
+            <SuccessCard key={item.id} item={item} delay={index * 100} />
           ))}
         </div>
       </div>

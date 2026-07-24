@@ -10,12 +10,12 @@ import AOS from 'aos';
 
 // Inicializamos AOS al cargar la página
 AOS.init({
-  duration: 1000, // Duración de la animación (1 segundo)
-  once: true,     // La animación solo ocurre una vez
+ duration: 1000, // Duración de la animación (1 segundo)
+ once: true, // La animación solo ocurre una vez
 });
 
 ReactDOM.createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>,
+ <React.StrictMode>
+ <App />
+ </React.StrictMode>,
 )
